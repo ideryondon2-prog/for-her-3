@@ -1,0 +1,75 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial;
+    background: radial-gradient(circle at top, #2c2c2c, #ff4d6d 55%, #ffc0cb 100%);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    margin-top: 80px;
+}
+
+.photo {
+    width: 300px;
+    height: 400px;
+    object-fit: cover; /* зураг сунгахгүй */
+    border-radius: 20px;
+    margin: 20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.3);
+    transition: 0.4s;
+}
+
+.photo:hover {
+    transform: scale(1.05);
+}
+
+.text {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+/* ❄️ Snow */
+.snow::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/T0mBFg2.png');
+    animation: snow 3s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes snow {
+    0% {background-position: 0 0;}
+    100% {background-position: 0 1000px;}
+}
+
+/* ❤️ Hearts (generated dynamically via JS) */
+.hearts {
+    display: none;
+}
+
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+    z-index: 20;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+h1 {
+    text-shadow: 0 0 10px rgba(255,255,255,0.7),
+                 0 0 20px rgba(255,100,150,0.5);
+}
